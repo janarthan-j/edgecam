@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+const _privacyPolicyUrl = 'https://janarthan-j.github.io/edgecam/privacy.html';
 
 class InfoScreen extends StatelessWidget {
   const InfoScreen({super.key});
@@ -112,6 +115,23 @@ class InfoScreen extends StatelessWidget {
             ],
           ),
 
+          const SizedBox(height: 16),
+
+          // Legal card
+          _SectionCard(
+            title: 'Legal',
+            children: [
+              _InfoTile(
+                icon: Icons.privacy_tip,
+                label: 'Privacy',
+                value: 'Privacy Policy',
+                onTap: () => _openPrivacyPolicy(context),
+                trailing:
+                    const Icon(Icons.open_in_new, size: 15, color: Colors.grey),
+              ),
+            ],
+          ),
+
           const SizedBox(height: 32),
 
           Center(
@@ -125,6 +145,20 @@ class InfoScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _openPrivacyPolicy(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await launchUrl(
+      Uri.parse(_privacyPolicyUrl),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!ok) {
+      messenger.showSnackBar(const SnackBar(
+        content: Text('Could not open privacy policy'),
+        behavior: SnackBarBehavior.floating,
+      ));
+    }
   }
 
   void _copyToClipboard(BuildContext context, String text) {
